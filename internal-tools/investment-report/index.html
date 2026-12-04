@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Acesse os painéis de acompanhamento de investimentos.">
+<title>Painel de investimentos</title>
+<style>
+:root{color-scheme:light;--ink:#172a3a;--muted:#62727d;--line:#dce5e9;--paper:#fff;--teal:#087f79;--teal2:#075d59}*{box-sizing:border-box}body{margin:0;background:#edf3f3;color:var(--ink);font:15px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.page{width:min(1100px,calc(100% - 28px));margin:24px auto 48px}header{padding:clamp(25px,5vw,48px);border-radius:20px;color:#fff;background:linear-gradient(125deg,#123244,#087f79);box-shadow:0 16px 40px #193d4718}.eyebrow{margin:0 0 8px;color:#b9eeea;font-size:.75rem;font-weight:750;letter-spacing:.13em;text-transform:uppercase}h1{margin:0;font-size:clamp(2rem,5vw,3.2rem);line-height:1.08;letter-spacing:-.04em}header p:not(.eyebrow){max-width:780px;margin:14px 0 0;color:#e5f1f2}main{margin-top:18px;padding:clamp(19px,3vw,28px);border:1px solid var(--line);border-radius:17px;background:var(--paper);box-shadow:0 6px 22px #193d4708}h2{margin:0;font-size:1.35rem;line-height:1.25}.intro{margin:7px 0 18px;color:var(--muted);font-size:.9rem}.pages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.page-link{display:flex;min-width:0;min-height:132px;flex-direction:column;padding:17px;border:1px solid var(--line);border-radius:14px;background:#fbfdfd;color:inherit;text-decoration:none;transition:border-color .16s ease,transform .16s ease,box-shadow .16s ease}.page-link:hover{transform:translateY(-2px);border-color:#8bc5bf;box-shadow:0 8px 20px #193d4710}.page-link:focus-visible{outline:3px solid #087f7930;outline-offset:3px;border-color:var(--teal)}.page-link h3{margin:0;color:var(--teal2);font-size:1.05rem}.page-link p{margin:7px 0 0;color:#52636d;font-size:.86rem}.arrow{margin-top:auto;padding-top:12px;color:var(--teal);font-size:.82rem;font-weight:750}footer{padding:15px 5px 0;color:var(--muted);font-size:.78rem}@media(max-width:760px){.pages{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.page{width:calc(100% - 16px);margin:8px auto 28px}header{border-radius:15px}main{padding:16px}.pages{grid-template-columns:minmax(0,1fr)}.page-link{min-height:0}.arrow{padding-top:8px}}
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <p class="eyebrow">Acompanhamento · investimentos</p>
+    <h1>Painel de investimentos</h1>
+    <p>Escolha uma categoria para consultar cotações, indicadores e históricos disponíveis nos relatórios.</p>
+  </header>
+  <main>
+    <h2>Relatórios</h2>
+    <p class="intro">Selecione um painel para abrir os dados da categoria.</p>
+    <nav class="pages" aria-label="Páginas de relatórios">
+      <a class="page-link" href="render/stock/"><h3>Ações brasileiras</h3><p>Indicadores de empresas listadas no Brasil.</p><span class="arrow">Abrir painel →</span></a>
+      <a class="page-link" href="render/bdrs/"><h3>BDRs</h3><p>Indicadores dos recibos de ações disponíveis.</p><span class="arrow">Abrir painel →</span></a>
+      <a class="page-link" href="render/fii/"><h3>Fundos imobiliários</h3><p>Indicadores e informações dos FIIs acompanhados.</p><span class="arrow">Abrir painel →</span></a>
+      <a class="page-link" href="render/commodities/"><h3>Commodities</h3><p>Cotações, faixas de preço e variações.</p><span class="arrow">Abrir painel →</span></a>
+      <a class="page-link" href="render/currencies/"><h3>Moedas</h3><p>Cotações em reais e histórico recente.</p><span class="arrow">Abrir painel →</span></a>
+      <a class="page-link" href="render/crypto/"><h3>Criptoativos</h3><p>Cotações em dólares e histórico de 30 dias.</p><span class="arrow">Abrir painel →</span></a>
+    </nav>
+  </main>
+  <footer>Os relatórios exibem snapshots dos dados disponíveis e podem mudar conforme a atualização dos arquivos.</footer>
+</div>
+</body>
+</html>
