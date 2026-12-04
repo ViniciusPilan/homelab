@@ -1,0 +1,289 @@
+{
+  "bdrs": [
+    {
+      "name": "Apple",
+      "ticker": "AAPL34",
+      "indicators": {
+        "ticker": "AAPL34",
+        "bdr": "Apple Inc",
+        "preco": "R$ 98,60",
+        "variacao_12_meses": "32,89%",
+        "pl": "39,67",
+        "p_vp": "46,78",
+        "dy_12_meses": "0,20%",
+        "roe": "142,26%",
+        "roa": "34,61%",
+        "payout": "11,90%",
+        "margem_liquida": "27,60%",
+        "liquidez_diaria": "-",
+        "setor": "Tecnologia"
+      }
+    },
+    {
+      "name": "Alibaba",
+      "ticker": "BABA34",
+      "indicators": {
+        "ticker": "BABA34",
+        "bdr": "ALIBABA GROUP HOLDING",
+        "preco": "R$ 17,35",
+        "variacao_12_meses": "-41,88%",
+        "pl": "12,98",
+        "p_vp": "1,27",
+        "dy_12_meses": "0,92%",
+        "roe": "10,73%",
+        "roa": "5,89%",
+        "payout": "15,06%",
+        "margem_liquida": "11,01%",
+        "liquidez_diaria": "-",
+        "setor": "Serviços"
+      }
+    },
+    {
+      "name": "Sea Limited",
+      "ticker": "S1PO34",
+      "indicators": {
+        "ticker": "S1PO34",
+        "bdr": "Spotify Technology S.A.",
+        "preco": "R$ 901,57",
+        "variacao_12_meses": "22,08%",
+        "pl": "36,95",
+        "p_vp": "11,50",
+        "dy_12_meses": "0,00%",
+        "roe": "34,46%",
+        "roa": "19,70%",
+        "payout": "0,00%",
+        "margem_liquida": "15,60%",
+        "liquidez_diaria": "-",
+        "setor": "Tecnologia"
+      }
+    },
+    {
+      "name": "NVIDIA",
+      "ticker": "NVDC34",
+      "indicators": {
+        "ticker": "NVDC34",
+        "bdr": "NVIDIA Corporation",
+        "preco": "R$ 16,40",
+        "variacao_12_meses": "-19,24%",
+        "pl": "15,79",
+        "p_vp": "13,40",
+        "dy_12_meses": "0,36%",
+        "roe": "117,36%",
+        "roa": "84,85%",
+        "payout": "5,53%",
+        "margem_liquida": "62,53%",
+        "liquidez_diaria": "-",
+        "setor": "Tecnologia"
+      }
+    },
+    {
+      "name": "Coca-Cola",
+      "ticker": "COCA34",
+      "indicators": {
+        "ticker": "COCA34",
+        "bdr": "The Coca-Cola Company",
+        "preco": "R$ 90,48",
+        "variacao_12_meses": "45,53%",
+        "pl": "28,34",
+        "p_vp": "11,17",
+        "dy_12_meses": "1,34%",
+        "roe": "42,94%",
+        "roa": "13,77%",
+        "payout": "61,50%",
+        "margem_liquida": "28,85%",
+        "liquidez_diaria": "-",
+        "setor": "Consumo Não-Cíclico"
+      }
+    },
+    {
+      "name": "Walmart",
+      "ticker": "WALM34",
+      "indicators": {
+        "ticker": "WALM34",
+        "bdr": "WALMART INC.",
+        "preco": "R$ 45,06",
+        "variacao_12_meses": "19,28%",
+        "pl": "47,48",
+        "p_vp": "10,03",
+        "dy_12_meses": "0,48%",
+        "roe": "21,96%",
+        "roa": "7,82%",
+        "payout": "35,14%",
+        "margem_liquida": "3,00%",
+        "liquidez_diaria": "-",
+        "setor": "Serviços"
+      }
+    },
+    {
+      "name": "JPMorgan Chase",
+      "ticker": "JPMC34",
+      "indicators": {
+        "ticker": "JPMC34",
+        "bdr": "JPMorgan Chase & Co.",
+        "preco": "R$ 180,82",
+        "variacao_12_meses": "9,06%",
+        "pl": "13,23",
+        "p_vp": "2,33",
+        "dy_12_meses": "1,17%",
+        "roe": "17,92%",
+        "roa": "1,36%",
+        "payout": "25,14%",
+        "margem_liquida": "21,74%",
+        "liquidez_diaria": "-",
+        "setor": "Financeiro"
+      }
+    },
+    {
+      "name": "Microsoft",
+      "ticker": "MSFT34",
+      "indicators": {
+        "ticker": "MSFT34",
+        "bdr": "Microsoft Corporation",
+        "preco": "R$ 106,53",
+        "variacao_12_meses": "0,75%",
+        "pl": "25,49",
+        "p_vp": "7,73",
+        "dy_12_meses": "0,51%",
+        "roe": "34,22%",
+        "roa": "20,15%",
+        "payout": "19,12%",
+        "margem_liquida": "41,17%",
+        "liquidez_diaria": "-",
+        "setor": "Tecnologia"
+      }
+    },
+    {
+      "name": "Alphabet",
+      "ticker": "GOGL34",
+      "indicators": {
+        "ticker": "GOGL34",
+        "bdr": "Alphabet Inc A (Google)",
+        "preco": "R$ 135,44",
+        "variacao_12_meses": "-3,72%",
+        "pl": "14,29",
+        "p_vp": "4,97",
+        "dy_12_meses": "0,24%",
+        "roe": "44,29%",
+        "roa": "30,61%",
+        "payout": "4,57%",
+        "margem_liquida": "50,03%",
+        "liquidez_diaria": "-",
+        "setor": "Tecnologia"
+      }
+    },
+    {
+      "name": "Amazon",
+      "ticker": "AMZO34",
+      "indicators": {
+        "ticker": "AMZO34",
+        "bdr": "Amazon.com Inc",
+        "preco": "R$ 71,77",
+        "variacao_12_meses": "17,77%",
+        "pl": "20,35",
+        "p_vp": "4,47",
+        "dy_12_meses": "0,00%",
+        "roe": "27,42%",
+        "roa": "13,67%",
+        "payout": "0,00%",
+        "margem_liquida": "16,90%",
+        "liquidez_diaria": "-",
+        "setor": "Serviços"
+      }
+    },
+    {
+      "name": "Taiwan Semiconductor",
+      "ticker": "TSMC34",
+      "indicators": {
+        "ticker": "TSMC34",
+        "bdr": "Taiwan Semiconductor Manufacturing Co.",
+        "preco": "R$ 255,47",
+        "variacao_12_meses": "32,16%",
+        "pl": "22,48",
+        "p_vp": "8,23",
+        "dy_12_meses": "0,72%",
+        "roe": "41,87%",
+        "roa": "28,85%",
+        "payout": "22,26%",
+        "margem_liquida": "51,41%",
+        "liquidez_diaria": "-",
+        "setor": "Tecnologia"
+      }
+    },
+    {
+      "name": "Meta",
+      "ticker": "M1TA34",
+      "indicators": {
+        "ticker": "M1TA34",
+        "bdr": "Meta Platforms Inc (Facebook)",
+        "preco": "R$ 127,92",
+        "variacao_12_meses": "1,89%",
+        "pl": "21,59",
+        "p_vp": "5,96",
+        "dy_12_meses": "0,21%",
+        "roe": "32,26%",
+        "roa": "19,23%",
+        "payout": "7,12%",
+        "margem_liquida": "31,15%",
+        "liquidez_diaria": "-",
+        "setor": "Serviços de Comunicação"
+      }
+    },
+    {
+      "name": "Broadcom",
+      "ticker": "AVGO34",
+      "indicators": {
+        "ticker": "AVGO34",
+        "bdr": "Broadcom Inc.",
+        "preco": "R$ 25,52",
+        "variacao_12_meses": "-10,97%",
+        "pl": "39,67",
+        "p_vp": "15,23",
+        "dy_12_meses": "0,51%",
+        "roe": "44,25%",
+        "roa": "21,63%",
+        "payout": "33,32%",
+        "margem_liquida": "42,94%",
+        "liquidez_diaria": "-",
+        "setor": "Tecnologia"
+      }
+    },
+    {
+      "name": "Visa",
+      "ticker": "VISA34",
+      "indicators": {
+        "ticker": "VISA34",
+        "bdr": "Visa Inc.",
+        "preco": "R$ 122,52",
+        "variacao_12_meses": "41,48%",
+        "pl": "34,50",
+        "p_vp": "22,41",
+        "dy_12_meses": "0,39%",
+        "roe": "63,37%",
+        "roa": "24,18%",
+        "payout": "21,39%",
+        "margem_liquida": "51,09%",
+        "liquidez_diaria": "-",
+        "setor": "Serviços"
+      }
+    },
+    {
+      "name": "Tesla",
+      "ticker": "TSLA34",
+      "indicators": {
+        "ticker": "TSLA34",
+        "bdr": "Tesla Inc",
+        "preco": "R$ 73,01",
+        "variacao_12_meses": "-2,90%",
+        "pl": "488,04",
+        "p_vp": "17,47",
+        "dy_12_meses": "0,00%",
+        "roe": "3,79%",
+        "roa": "2,21%",
+        "payout": "0,00%",
+        "margem_liquida": "3,11%",
+        "liquidez_diaria": "-",
+        "setor": "Consumo Cíclico"
+      }
+    }
+  ]
+}
