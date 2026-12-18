@@ -22,6 +22,7 @@ STOCK_SYMBOLS = [
     {"name": "VISC11", "ticker": "VISC11"},
     {"name": "XPLG11", "ticker": "XPLG11"},
     {"name": "XPML11", "ticker": "XPML11"},
+    {"name": "HGLG11", "ticker": "HGLG11"},
 ]
 RESULTS_DIRECTORY = Path(__file__).parent / "results"
 
