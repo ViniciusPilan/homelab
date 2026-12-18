@@ -22,7 +22,7 @@
   <section>
     <h2>Criptoativos acompanhados</h2>
     <p class="note">Os valores são expressos em dólares por unidade do ativo. O gráfico reúne 30 valores diários na ordem do arquivo, do mais antigo ao mais recente; dias sem registro repetem o último preço conhecido.</p>
-    <div class="toolbar"><label for="search">Buscar criptoativo</label><input id="search" type="search" placeholder="Ex.: Bitcoin, Ethereum"><span class="count" id="count"></span></div>
+    <div class="toolbar"><label for="data-file">Arquivo de dados</label><select id="data-file" aria-label="Selecionar arquivo JSON de criptoativos" disabled><option>Carregando arquivos…</option></select></div><div class="toolbar"><label for="search">Buscar criptoativo</label><input id="search" type="search" placeholder="Ex.: Bitcoin, Ethereum"><span class="count" id="count"></span></div>
     <div class="currencies" id="currencies"><div class="status">Carregando cotações…</div></div>
   </section>
 </main>
@@ -31,7 +31,7 @@
 <script>
 (() => {
   // A raiz HTTP é internal-tools/investment-report; o relatório está em render/crypto.
-  const DATA_URL = '../../extractor/crypto/results/latest.json';
+  const RESULTS_URL = '../../extractor/crypto/results/';
   const esc = value => String(value ?? 'n/d').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
   const formatUSD = value => Number.isFinite(Number(value)) ? Number(value).toLocaleString('en-US',{style:'currency',currency:'USD',minimumFractionDigits:2,maximumFractionDigits:6}) : 'n/d';
   const isNegative = value => /^\s*-/.test(String(value ?? ''));
@@ -54,17 +54,39 @@
     }).join('') : '<div class="status">Nenhum criptoativo corresponde à busca.</div>';
     document.querySelector('#count').textContent = `${filtered.length} de ${currencies.length} criptoativos`;
   }
-  fetch(DATA_URL).then(response => { if (!response.ok) throw new Error(`HTTP ${response.status}`); return response.json(); }).then(data => {
-    if (!Array.isArray(data)) throw new Error('O JSON não contém um array de criptoativos.');
-    currencies = data.filter(item => item && typeof item === 'object');
-    document.querySelector('#reference').textContent = `Arquivo de dados: ${DATA_URL.split('/').pop()} · ${currencies.length} criptoativos`;
-    document.querySelector('#footer').textContent = `Snapshot informativo · arquivo: ${DATA_URL.split('/').pop()} · ${currencies.length} criptoativos. Cotações e variações podem mudar conforme o mercado e a atualização do arquivo.`;
-    render();
-  }).catch(error => {
+  const fileSelect = document.querySelector('#data-file');
+  let loadSequence = 0;
+  function showError(error) {
     const message = `Não foi possível carregar os dados (${error.message}). Sirva internal-tools/investment-report por HTTP e abra /render/crypto/ para que a rota do JSON fique acessível.`;
     document.querySelector('#reference').textContent = 'Dados indisponíveis';
     document.querySelector('#currencies').innerHTML = `<div class="status error">${esc(message)}</div>`;
-  });
+  }
+  async function loadFile(filename) {
+    const sequence = ++loadSequence;
+    try {
+      document.querySelector('#currencies').innerHTML = '<div class="status">Carregando cotações…</div>';
+      const response = await fetch(`${RESULTS_URL}${encodeURIComponent(filename)}`, {cache:'no-store'});
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const data = await response.json();
+      if (sequence !== loadSequence) return;
+      if (!Array.isArray(data)) throw new Error('O JSON não contém um array de criptoativos.');
+      currencies = data.filter(item => item && typeof item === 'object');
+      document.querySelector('#reference').textContent = `Arquivo de dados: ${filename} · ${currencies.length} criptoativos`;
+      document.querySelector('#footer').textContent = `Snapshot informativo · arquivo: ${filename} · ${currencies.length} criptoativos. Cotações e variações podem mudar conforme o mercado e a atualização do arquivo.`;
+      render();
+    } catch (error) {
+      if (sequence === loadSequence) showError(error);
+    }
+  }
+  fetch(RESULTS_URL, {cache:'no-store'}).then(response => { if (!response.ok) throw new Error(`HTTP ${response.status}`); return response.text(); }).then(html => {
+    const listing = new DOMParser().parseFromString(html, 'text/html');
+    const files = [...new Set([...listing.querySelectorAll('a[href]')].map(link => decodeURIComponent(new URL(link.href).pathname.split('/').pop())).filter(filename => filename.endsWith('.json')))].sort((a,b) => a === 'latest.json' ? -1 : b === 'latest.json' ? 1 : b.localeCompare(a, 'pt-BR'));
+    if (!files.length) throw new Error('Nenhum arquivo JSON foi encontrado no diretório de resultados.');
+    fileSelect.innerHTML = files.map(filename => `<option value="${esc(filename)}">${esc(filename)}</option>`).join('');
+    fileSelect.disabled = false;
+    loadFile(fileSelect.value);
+  }).catch(showError);
+  fileSelect.addEventListener('change', () => loadFile(fileSelect.value));
   document.querySelector('#search').addEventListener('input', render);
 })();
 </script>
