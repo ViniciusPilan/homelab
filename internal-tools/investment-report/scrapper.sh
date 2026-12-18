@@ -1,0 +1,17 @@
+#!/bin/bash
+
+
+set -euo pipefail
+
+
+function scrapper {
+    local TARGETS="bdrs commodities crypto currencies fiis stock"
+
+    for target in $TARGETS; do
+        echo "Scrapping $target"
+        python3 extractor/$target/main.py;
+    done
+}
+
+
+scrapper

@@ -11,6 +11,7 @@
 <style>
 .history-chart{display:block;width:100%;height:120px;margin:12px 0 0}.history-chart line{stroke:#dce5e9;stroke-width:1}.history-chart polyline{fill:none;stroke:var(--teal);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.history-chart circle{fill:var(--teal);stroke:#fff;stroke-width:2}.chart-meta{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:.72rem;font-variant-numeric:tabular-nums}.chart-label{margin:2px 0 0;color:var(--muted);font-size:.75rem}
 </style>
+<style>.toolbar select{width:min(100%,360px);min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);font:inherit}.toolbar select:focus{outline:3px solid #087f7930;border-color:var(--teal)}.toolbar select:disabled{color:var(--muted)}</style>
 </head>
 <body>
 <div class="page">
@@ -25,6 +26,7 @@
   <section>
     <h2>Commodities acompanhadas</h2>
     <p class="note">O gráfico mostra os fechamentos diários disponíveis nos últimos 30 dias corridos; fins de semana e feriados não são preenchidos. As unidades e contratos seguem a cotação publicada pela fonte.</p>
+    <div class="toolbar"><label for="data-file">Arquivo de dados</label><select id="data-file" aria-label="Selecionar arquivo JSON de commodities" disabled><option>Carregando arquivos…</option></select></div>
     <div class="toolbar"><label for="search">Buscar commodity</label><input id="search" type="search" placeholder="Ex.: ouro, petróleo, soja"><span class="count" id="count"></span></div>
     <div class="commodities" id="commodities"><div class="status">Carregando cotações…</div></div>
   </section>
@@ -34,7 +36,7 @@
 <script>
 (() => {
   // A raiz HTTP é internal-tools/investment-report; o relatório está em render/commodities.
-  const DATA_URL = '../../extractor/commodities/results/latest.json';
+  const RESULTS_URL = '../../extractor/commodities/results/';
   const esc = value => String(value ?? 'n/d').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
   const numeric = value => value !== null && value !== undefined && value !== '' && value !== '-' && Number.isFinite(Number(value));
   const formatUSD = value => numeric(value) ? Number(value).toLocaleString('en-US',{style:'currency',currency:'USD',minimumFractionDigits:2,maximumFractionDigits:4}) : 'n/d';
@@ -71,29 +73,42 @@
     }).join('') : '<div class="status">Nenhuma commodity corresponde à busca.</div>';
     document.querySelector('#count').textContent = `${filtered.length} de ${commodities.length} commodities`;
   }
-  async function loadCommodities() {
+  const fileSelect = document.querySelector('#data-file');
+  let loadSequence = 0;
+  async function loadCommodities(filename) {
+    const sequence = ++loadSequence;
     try {
-      const response = await fetch(DATA_URL, {cache:'no-store'});
+      const response = await fetch(`${RESULTS_URL}${encodeURIComponent(filename)}`, {cache:'no-store'});
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const data = await response.json();
+      if (sequence !== loadSequence) return;
       if (!Array.isArray(data)) throw new Error('O JSON não contém um array de commodities.');
       commodities = data.filter(item => item && typeof item === 'object');
       const updatedAt = new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
-      document.querySelector('#reference').textContent = `Arquivo de dados: ${DATA_URL.split('/').pop()} · ${commodities.length} commodities · atualizado às ${updatedAt}`;
-      document.querySelector('#footer').textContent = `Snapshot informativo · arquivo: ${DATA_URL.split('/').pop()} · ${commodities.length} commodities. Atualização automática a cada 30 segundos. Dados extraídos do Investing.com; podem ter atraso e mudar conforme o mercado.`;
+      document.querySelector('#reference').textContent = `Arquivo de dados: ${filename} · ${commodities.length} commodities${filename === 'latest.json' ? ` · conferido às ${updatedAt}` : ''}`;
+      document.querySelector('#footer').textContent = `Snapshot informativo · arquivo: ${filename} · ${commodities.length} commodities. Dados extraídos do Investing.com; podem ter atraso e mudar conforme o mercado.`;
       render();
     } catch (error) {
-      if (commodities.length) {
-        document.querySelector('#reference').textContent = `Falha ao atualizar os dados; mostrando a última lista carregada (${commodities.length} commodities).`;
-        return;
-      }
+      if (sequence !== loadSequence) return;
       const message = `Não foi possível carregar os dados (${error.message}). Sirva internal-tools/investment-report por HTTP e abra /render/commodities/ para que a rota do JSON fique acessível.`;
       document.querySelector('#reference').textContent = 'Dados indisponíveis';
       document.querySelector('#commodities').innerHTML = `<div class="status error">${esc(message)}</div>`;
     }
   }
-  loadCommodities();
-  window.setInterval(loadCommodities, 30_000);
+  fetch(RESULTS_URL, {cache:'no-store'}).then(response => { if (!response.ok) throw new Error(`HTTP ${response.status}`); return response.text(); }).then(html => {
+    const listing = new DOMParser().parseFromString(html, 'text/html');
+    const files = [...new Set([...listing.querySelectorAll('a[href]')].map(link => decodeURIComponent(new URL(link.href).pathname.split('/').pop())).filter(filename => filename.endsWith('.json')))].sort((a,b) => a === 'latest.json' ? -1 : b === 'latest.json' ? 1 : b.localeCompare(a, 'pt-BR'));
+    if (!files.length) throw new Error('Nenhum arquivo JSON foi encontrado no diretório de resultados.');
+    fileSelect.innerHTML = files.map(filename => `<option value="${esc(filename)}">${esc(filename)}</option>`).join('');
+    fileSelect.disabled = false;
+    loadCommodities(fileSelect.value);
+  }).catch(error => {
+    const message = `Não foi possível listar os arquivos (${error.message}). Sirva internal-tools/investment-report por HTTP e abra /render/commodities/.`;
+    document.querySelector('#reference').textContent = 'Dados indisponíveis';
+    document.querySelector('#commodities').innerHTML = `<div class="status error">${esc(message)}</div>`;
+  });
+  fileSelect.addEventListener('change', () => loadCommodities(fileSelect.value));
+  window.setInterval(() => { if (fileSelect.value === 'latest.json') loadCommodities(fileSelect.value); }, 30_000);
   document.querySelector('#search').addEventListener('input', render);
 })();
 </script>
